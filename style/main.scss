@@ -9,15 +9,15 @@ $tile-border-radius: 3px;
 
 $mobile-threshold: $field-width + 20px;
 
-$text-color: #776E65;
-$bright-text-color: #f9f6f2;
+$text-color: #dbeafe;
+$bright-text-color: #f0f9ff;
 
-$tile-color: #eee4da;
-$tile-gold-color: #edc22e;
-$tile-gold-glow-color: lighten($tile-gold-color, 15%);
+$tile-color: #1e3a5f;
+$tile-gold-color: #67e8f9;
+$tile-gold-glow-color: #38bdf8;
 
 $game-container-margin-top: 40px;
-$game-container-background: #bbada0;
+$game-container-background: #173d66;
 
 $transition-speed: 100ms;
 
@@ -25,9 +25,10 @@ html, body {
   margin: 0;
   padding: 0;
 
-  background: #faf8ef;
+  background: radial-gradient(circle at 50% 0%, #153b68 0%, #0b2240 55%, #061426 100%);
+  background-attachment: fixed;
   color: $text-color;
-  font-family: "Clear Sans", "Helvetica Neue", Arial, sans-serif;
+  font-family: "Clear Sans", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif;
   font-size: 18px;
 }
 
@@ -107,11 +108,11 @@ h1.title {
 }
 
 .score-container:after {
-  content: "Score";
+  content: "得分";
 }
 
 .best-container:after {
-  content: "Best";
+  content: "最高分";
 }
 
 p {
@@ -158,7 +159,7 @@ hr {
 // Styles for buttons
 @mixin button {
   display: inline-block;
-  background: darken($game-container-background, 20%);
+  background: #2563eb;
   border-radius: 3px;
   padding: 0 20px;
   text-decoration: none;
@@ -201,7 +202,7 @@ hr {
       right: 0;
       bottom: 0;
       left: 0;
-      background: rgba($tile-color, .5);
+      background: rgba(6, 18, 36, .82);
       z-index: 100;
 
       text-align: center;
@@ -235,7 +236,7 @@ hr {
       @include animation-fill-mode(both);
 
       &.game-won {
-        background: rgba($tile-gold-color, .5);
+        background: rgba(14, 165, 233, .5);
         color: $bright-text-color;
 
 	a.keep-playing-button {
@@ -276,7 +277,7 @@ hr {
 
     border-radius: $tile-border-radius;
 
-    background: rgba($tile-color, .35);
+    background: rgba(125, 185, 255, .14);
 
     &:last-child {
       margin-right: 0;
@@ -338,15 +339,15 @@ hr {
   // Colors for all 11 states, false = no special color
   $special-colors: false false, // 2
                    false false, // 4
-                   #f78e48 true, // 8
-                   #fc5e2e true, // 16
-                   #ff3333 true, // 32
-                   #ff0000 true, // 64
-                   false true, // 128
-                   false true, // 256
-                   false true, // 512
-                   false true, // 1024
-                   false true; // 2048
+                   #2a62a8 true, // 8
+                   #2d78c9 true, // 16
+                   #2688d4 true, // 32
+                   #1899d6 true, // 64
+                   #0ea9cf true, // 128
+                   #0bb7bd true, // 256
+                   #0cc4a5 false, // 512
+                   #3dd9a8 false, // 1024
+                   #67e8f9 false; // 2048
 
   // Build tile colors
   @while $exponent <= $limit {
